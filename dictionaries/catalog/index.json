@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-01",
+ "generated": "2026-12-01",
  "items": [
   {
    "id": "english",
@@ -16,14 +16,14 @@
   {
    "id": "chinese",
    "title": "Chinese",
-   "author": "70k entries, 3.4 MB",
+   "author": "71k entries, 3.4 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "chinese.ifo",
     "chinese.idx",
     "chinese.dict.dz"
    ],
-   "bytes": 3542432
+   "bytes": 3566676
   },
   {
    "id": "czech",
@@ -35,7 +35,7 @@
     "czech.idx",
     "czech.dict.dz"
    ],
-   "bytes": 3167264
+   "bytes": 3181459
   },
   {
    "id": "dutch",
@@ -76,26 +76,26 @@
   {
    "id": "german",
    "title": "German",
-   "author": "965k entries, 43.3 MB",
+   "author": "972k entries, 43.6 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "german.ifo",
     "german.idx",
     "german.dict.dz"
    ],
-   "bytes": 45438763
+   "bytes": 45720249
   },
   {
    "id": "greek",
    "title": "Greek",
-   "author": "768k entries, 31.3 MB",
+   "author": "769k entries, 31.3 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "greek.ifo",
     "greek.idx",
     "greek.dict.dz"
    ],
-   "bytes": 32811831
+   "bytes": 32829012
   },
   {
    "id": "indonesian",
@@ -107,7 +107,7 @@
     "indonesian.idx",
     "indonesian.dict.dz"
    ],
-   "bytes": 1742327
+   "bytes": 1742659
   },
   {
    "id": "italian",
@@ -119,31 +119,31 @@
     "italian.idx",
     "italian.dict.dz"
    ],
-   "bytes": 17126173
+   "bytes": 17137313
   },
   {
    "id": "japanese",
    "title": "Japanese",
-   "author": "126k entries, 6.6 MB",
+   "author": "128k entries, 6.8 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "japanese.ifo",
     "japanese.idx",
     "japanese.dict.dz"
    ],
-   "bytes": 6968876
+   "bytes": 7093340
   },
   {
    "id": "korean",
    "title": "Korean",
-   "author": "68k entries, 2.6 MB",
+   "author": "84k entries, 3.2 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "korean.ifo",
     "korean.idx",
     "korean.dict.dz"
    ],
-   "bytes": 2704940
+   "bytes": 3369801
   },
   {
    "id": "kurdish",
@@ -155,7 +155,7 @@
     "kurdish.idx",
     "kurdish.dict.dz"
    ],
-   "bytes": 14345082
+   "bytes": 14342488
   },
   {
    "id": "malay",
@@ -167,7 +167,7 @@
     "malay.idx",
     "malay.dict.dz"
    ],
-   "bytes": 498333
+   "bytes": 507551
   },
   {
    "id": "polish",
@@ -196,14 +196,14 @@
   {
    "id": "russian",
    "title": "Russian",
-   "author": "456k entries, 25.3 MB",
+   "author": "457k entries, 25.4 MB",
    "base": "https://github.com/itsthisjustin/sd-plugins/releases/download/dictionaries/",
    "files": [
     "russian.ifo",
     "russian.idx",
     "russian.dict.dz"
    ],
-   "bytes": 26541456
+   "bytes": 26597667
   },
   {
    "id": "spanish",
@@ -215,7 +215,7 @@
     "spanish.idx",
     "spanish.dict.dz"
    ],
-   "bytes": 27336254
+   "bytes": 27371987
   },
   {
    "id": "thai",
