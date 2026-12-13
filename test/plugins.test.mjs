@@ -118,7 +118,7 @@ class TinyDomParser {
 }
 
 test('all plugin manifests satisfy the manifest contract', async () => {
-  const plugins = ['hello', 'organize-by-author', 'dictionaries'];
+  const plugins = ['hello', 'organize-by-author', 'dictionaries', 'inoink'];
   for (const plugin of plugins) {
     const manifest = JSON.parse(await readFile(new URL(plugin + '/manifest.json', root), 'utf8'));
     assert.equal(typeof manifest.title, 'string', plugin + ' needs a title');
@@ -142,6 +142,57 @@ test('every catalog entry and installed manifest version is MAJOR.MINOR.PATCH', 
     catch (e) { continue; }
     if (manifest.version !== undefined) assert.match(String(manifest.version), semver, entry.name + ' manifest version');
   }
+});
+
+test('InoInk manifest and catalog explicitly allowlist its static payload', async () => {
+  const manifest = JSON.parse(await readFile(new URL('inoink/manifest.json', root), 'utf8'));
+  const catalog = JSON.parse(await readFile(new URL('catalog.json', root), 'utf8'));
+  const entry = catalog.plugins.find((plugin) => plugin.name === 'inoink');
+  const files = ['manifest.json', 'device.json', 'plugin.js', 'README.md', 'LICENSE'];
+  assert.deepEqual(manifest.files, files);
+  assert.deepEqual(entry.files, files);
+  assert.equal(entry.base, 'https://raw.githubusercontent.com/itsthisjustin/sd-plugins/main/inoink/');
+  assert.equal(manifest.version, entry.version);
+  assert.match(await readFile(new URL('inoink/plugin.js', root), 'utf8'), /SPDX-License-Identifier: AGPL-3\.0-or-later/);
+  assert.match(await readFile(new URL('inoink/README.md', root), 'utf8'), /AGPL-3\.0-or-later/);
+  assert.doesNotMatch(JSON.stringify(files), /config\.json|token/i);
+  await assert.rejects(readFile(new URL('inoink/config.json', root)));
+});
+
+test('InoInk setup card opens only fixed loopback setup and stores no credentials', async () => {
+  const { render } = await loadPlugin('inoink/plugin.js');
+  const status = { textContent: '' };
+  const button = { onclick: null };
+  const lookups = [];
+  const opened = [];
+  const container = {
+    innerHTML: '',
+    querySelector(selector) {
+      lookups.push(selector);
+      if (selector === '#inoink-status') return status;
+      if (selector === '#inoink-sign-in') return button;
+      throw new Error('unexpected selector ' + selector);
+    },
+  };
+  render(container, {
+    name: 'inoink',
+    relay() { throw new Error('must not relay'); },
+    writeFile() { throw new Error('must not write'); },
+    fetchToSd() { throw new Error('must not download'); },
+  });
+  assert.match(container.innerHTML, /inoink-crosspoint setup --data DIR/);
+  assert.match(container.innerHTML, /Sign in with Inoreader/);
+  assert.doesNotMatch(container.innerHTML, /<input|password|app key/i);
+  assert.deepEqual(lookups, ['#inoink-status', '#inoink-sign-in']);
+  const window = { open(...args) { opened.push(args); } };
+  // The registered callback closes over the page's window; run in a context with a stub.
+  const plugin = await readFile(new URL('inoink/plugin.js', root), 'utf8');
+  const context = vm.createContext({ CrossPoint: { registerPlugin(fn) { fn(container, {}); } }, window });
+  vm.runInContext(plugin, context);
+  button.onclick();
+  assert.deepEqual(opened, [['http://127.0.0.1:8788/setup', '_blank', 'noopener,noreferrer']]);
+  assert.match(status.textContent, /Setup opened/);
+  assert.doesNotMatch(status.textContent, /<|>/);
 });
 
 test('hello renders its settings card', async () => {

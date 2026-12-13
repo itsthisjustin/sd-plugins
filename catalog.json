@@ -42,6 +42,21 @@
       ]
     },
     {
+      "name": "inoink",
+      "title": "InoInk",
+      "description": "Browse Inoreader and download articles for offline reading.",
+      "author": "justmytwospence",
+      "version": "0.1.0",
+      "base": "https://raw.githubusercontent.com/itsthisjustin/sd-plugins/main/inoink/",
+      "files": [
+        "manifest.json",
+        "device.json",
+        "plugin.js",
+        "README.md",
+        "LICENSE"
+      ]
+    },
+    {
       "name": "monthwallpaper",
       "title": "Month Wallpaper",
       "description": "Download a month-calendar sleep wallpaper from Month Wallpaper server.",

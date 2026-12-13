@@ -41,6 +41,7 @@ Reconnect to the device web UI; the plugin's card appears on its page. A
 ## Layout of this folder
 
 - `hello/` — minimal example; proves the loader end to end (no network).
+- `inoink/` — experimental Inoreader reader: browse, search and download articles as EPUBs for offline reading. Requires the separate InoInk host companion for authorization and catalog service; device acceptance has not been run. Licensed AGPL-3.0-or-later; see its `LICENSE`.
 - `organize-by-author/` — a File Manager plugin: reads each EPUB in the current
   folder and files it into a per-author subfolder. Uses only the same-origin
   File Manager endpoints and the JSZip the page already loads — a good template
