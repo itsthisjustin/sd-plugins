@@ -1,0 +1,10 @@
+{
+  "name": "inoink",
+  "title": "InoInk",
+  "description": "Browse Inoreader and download articles for offline reading.",
+  "author": "justmytwospence",
+  "version": "0.1.0",
+  "mount": "settings",
+  "requires": ["catalog.list_index_mapping"],
+  "files": ["manifest.json", "device.json", "plugin.js", "README.md", "LICENSE"]
+}
