@@ -1,0 +1,31 @@
+{
+  "title": "InoInk",
+  "description": "Browse Inoreader and download articles for offline reading.",
+  "token": { "file": "config.json", "path": "token" },
+  "config": { "file": "config.json" },
+  "browse": {
+    "format": "json",
+    "url": "{cfg.origin}/v1/catalog?list={list_id_enc}&offset={offset}&limit={limit}",
+    "method": "GET",
+    "headers": { "Authorization": "Bearer {token}" },
+    "items": "items",
+    "fields": { "title": "title", "author": "author", "id": "id" },
+    "page_size": 8,
+    "lists_url": "{cfg.origin}/v1/lists",
+    "lists_headers": { "Authorization": "Bearer {token}" },
+    "lists_items": "lists",
+    "lists_fields": { "title": "title", "id": "id" },
+    "search": { "url": "{cfg.origin}/v1/catalog?q={query}&offset={offset}&limit={limit}" }
+  },
+  "download": {
+    "url": "{cfg.origin}/v1/books/{id}.epub",
+    "method": "GET",
+    "headers": { "Authorization": "Bearer {token}" },
+    "dest_dir": "/InoInk",
+    "filename": "{id}.epub",
+    "sidecar": {
+      "path": "{dest}.meta.json",
+      "body": "{\"inoink_id\":\"{id}\"}"
+    }
+  }
+}
